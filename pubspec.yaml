@@ -1,0 +1,16 @@
+name: photo_inspection_poc
+description: Flutter proof of concept for photo annotations and inspection stamps.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.3
+  geolocator: ^14.0.2
+  image_picker: ^1.2.0
+  pro_image_editor: 14.6.1
+  share_plus: ^12.0.1
+flutter:
+  uses-material-design: true
