@@ -21,12 +21,12 @@ For Android, use `flutter run -d <device-id>` with an Android SDK and an emulato
 flutter build web --release
 ```
 
-Publish the contents of `build/web` to an HTTPS static host. Camera and GPS require browser permission and a secure context (HTTPS or localhost). On the web, Export PNG uses the browser share feature if available and falls back to a download. On mobile it opens the system share sheet.
+Publish the contents of `build/web` to an HTTPS static host. Camera and GPS require browser permission and a secure context (HTTPS or localhost). Download image (PNG) starts a browser download on Web and opens the system file picker on Android and iOS.
 
 ## Demo checks
 
 1. In Chrome, upload a JPG, crop near the original bottom edge, draw a line and an ellipse, then export. Open the PNG and check the two stamp lines are embedded at the bottom of the cropped image.
 2. Open Camera on an HTTPS origin with a webcam and grant camera and location permissions. Repeat with location denied and verify the explicit unavailable state.
-3. Repeat on Android Chrome, iOS Safari and the native Android/iOS apps. Try a portrait camera photo, a large JPEG and an iPad share action.
+3. Repeat on Android Chrome, iOS Safari and the native Android/iOS apps. Try a portrait camera photo, a large JPEG and an iPad save action.
 
 The supplied source was reviewed against package documentation. Flutter analyze, release build, live browser testing and native device testing were not run in the delivery environment.

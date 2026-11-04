@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pro_image_editor/pro_image_editor.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:file_saver/file_saver.dart';
 
 void main() => runApp(MaterialApp(
       title: 'Inspection Photo POC',
@@ -120,14 +120,13 @@ class _PhotoScreenState extends State<PhotoScreen> {
     }
   }
 
-  Future<void> _share(BuildContext buttonContext) => _run(() async {
-        final renderBox = buttonContext.findRenderObject()! as RenderBox;
-        await SharePlus.instance.share(ShareParams(
-          files: [XFile.fromData(_result!, mimeType: 'image/png')],
-          fileNameOverrides: ['inspection-photo.png'],
-          sharePositionOrigin: renderBox.localToGlobal(Offset.zero) & renderBox.size,
-          downloadFallbackEnabled: true,
-        ));
+  Future<void> _download() => _run(() async {
+        await FileSaver.instance.saveAs(
+          name: 'inspection-photo',
+          bytes: _result!,
+          fileExtension: 'png',
+          mimeType: MimeType.png,
+        );
       });
 
   @override
@@ -167,11 +166,11 @@ class _PhotoScreenState extends State<PhotoScreen> {
                     const SizedBox(height: 12),
                     SelectableText(_stamp!),
                     const SizedBox(height: 12),
-                    Builder(builder: (buttonContext) => FilledButton.tonalIcon(
-                      onPressed: _busy ? null : () => _share(buttonContext),
-                      icon: const Icon(Icons.ios_share),
-                      label: const Text('Export PNG'),
-                    )),
+                    FilledButton.icon(
+                      onPressed: _busy ? null : _download,
+                      icon: const Icon(Icons.download),
+                      label: const Text('Download image (PNG)'),
+                    ),
                   ],
                 ],
               ),
