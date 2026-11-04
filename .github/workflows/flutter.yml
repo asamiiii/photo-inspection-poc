@@ -1,0 +1,38 @@
+name: Flutter verification
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: python3 setup.py
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build web --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-web
+          path: build/web/
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: python3 setup.py
+      - run: flutter build apk --debug
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: python3 setup.py
+      - run: flutter build ios --simulator
