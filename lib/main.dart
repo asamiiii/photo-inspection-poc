@@ -202,7 +202,9 @@ Future<Position?> _readLocation() async {
       permission = await Geolocator.requestPermission();
     }
     if (permission != LocationPermission.always &&
-        permission != LocationPermission.whileInUse) return null;
+        permission != LocationPermission.whileInUse) {
+      return null;
+    }
   }
   return Geolocator.getCurrentPosition();
 }
